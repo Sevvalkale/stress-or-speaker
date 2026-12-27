@@ -1,0 +1,39 @@
+CREMA-D 91 speakers {'ANG': 1271, 'DIS': 1271, 'FEA': 1271, 'HAP': 1271, 'NEU': 1087, 'SAD': 1270}
+RAVDESS 24 speakers {'ANG': 192, 'CAL': 192, 'DIS': 192, 'FEA': 192, 'HAP': 192, 'NEU': 96, 'SAD': 192, 'SUR': 192}
+EARS 100 speakers {'ANG': 473, 'CAL': 427, 'DIS': 400, 'DST': 414, 'FEA': 443, 'HAP': 768, 'NEU': 355, 'SAD': 476, 'SUR': 304}
+
+test on RAVDESS
+                                   stress-like found  calm false alarm  happy false alarm  balanced acc.  AUC vs happy
+  baseline, CREMA-D                            100.0              94.6              100.0           51.3          48.0
+  common shift, CREMA-D                         64.2              25.6               49.7           63.3          60.5
+  proposed, CREMA-D                             66.5              14.8               39.2           69.7          70.5
+  baseline, CREMA-D + EARS                      97.9              82.3               93.8           54.9          65.1
+  common shift, CREMA-D + EARS                  70.1              19.9               52.4           66.9          66.1
+  proposed, CREMA-D + EARS                      65.9              13.1               36.8           70.5          73.0
+
+test on EARS
+                                   stress-like found  calm false alarm  happy false alarm  balanced acc.  AUC vs happy
+  baseline, CREMA-D                             99.5              97.8               99.9           50.3          39.3
+  common shift, CREMA-D                         78.2              47.3               84.2           56.2          45.6
+  proposed, CREMA-D                             62.1              34.4               65.1           56.2          50.9
+  baseline, CREMA-D + RAVDESS                   86.5              51.8               89.3           58.0          46.1
+  common shift, CREMA-D + RAVDESS               81.0              44.7               86.1           57.8          45.0
+  proposed, CREMA-D + RAVDESS                   71.0              36.3               72.7           58.2          51.0
+
+test on CREMA-D
+                                   stress-like found  calm false alarm  happy false alarm  balanced acc.  AUC vs happy
+  baseline, RAVDESS + EARS                      29.9               4.8               25.6           57.3          50.7
+  common shift, RAVDESS + EARS                  62.0              19.1               57.7           61.8          55.5
+  proposed, RAVDESS + EARS                      50.4              13.2               37.9           62.4          59.2
+
+RAVDESS: tests in the fixed order, level 0.025
+  1. proposed, two datasets - proposed, one   +0.7 [-1.1, +2.6]   p = 0.54   not passed
+  2. proposed, two datasets - common shift, one   +7.1 [+3.7, +10.9]   p = 0.0019   not passed
+  3. proposed, two datasets - common shift, two   +3.5 [+0.4, +6.7]   p = 0.061   not passed
+  described: baseline, two - one  +3.6 [+1.9, +5.4]
+
+EARS: tests in the fixed order, level 0.025
+  1. proposed, two datasets - proposed, one   +2.0 [+1.2, +2.9]   p = 4.7e-05   passed
+  2. proposed, two datasets - common shift, one   +2.0 [+0.1, +3.8]   p = 0.036   not passed
+  3. proposed, two datasets - common shift, two   +0.4 [-1.4, +2.3]   p = 0.56   not passed
+  described: baseline, two - one  +7.6 [+6.3, +8.9]

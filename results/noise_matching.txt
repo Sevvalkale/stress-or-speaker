@@ -1,0 +1,128 @@
+  p011: 82 pieces, neutral loud minus quiet 27.9 dB, noise level -54.2 dB
+  p009: 83 pieces, neutral loud minus quiet 28.4 dB, noise level -51.3 dB
+  p012: 96 pieces, neutral loud minus quiet 22.8 dB, noise level -59.6 dB
+  p010: 83 pieces, neutral loud minus quiet 21.0 dB, noise level -110.0 dB
+  p013: 100 pieces, neutral loud minus quiet 16.3 dB, noise level -110.0 dB
+  p014: 107 pieces, neutral loud minus quiet 25.8 dB, noise level -54.8 dB
+  p008: 111 pieces, neutral loud minus quiet 25.6 dB, noise level -50.6 dB
+  p015: 111 pieces, neutral loud minus quiet 22.0 dB, noise level -56.2 dB
+  p016: 73 pieces, neutral loud minus quiet 25.0 dB, noise level -55.9 dB
+  p017: 93 pieces, neutral loud minus quiet 24.7 dB, noise level -55.5 dB
+  p019: 95 pieces, neutral loud minus quiet 22.4 dB, noise level -59.4 dB
+  p018: 107 pieces, neutral loud minus quiet 39.0 dB, noise level -41.6 dB
+  p021: 81 pieces, neutral loud minus quiet 23.8 dB, noise level -56.5 dB
+  p022: 83 pieces, neutral loud minus quiet 28.7 dB, noise level -49.6 dB
+  p023: 90 pieces, neutral loud minus quiet 28.0 dB, noise level -53.0 dB
+  p024: 77 pieces, neutral loud minus quiet 31.0 dB, noise level -48.2 dB
+  p020: 118 pieces, neutral loud minus quiet 23.4 dB, noise level -61.2 dB
+  p025: 75 pieces, neutral loud minus quiet 24.9 dB, noise level -55.5 dB
+  p026: 99 pieces, neutral loud minus quiet 23.3 dB, noise level -55.3 dB
+  p027: 82 pieces, neutral loud minus quiet 13.5 dB, noise level -110.0 dB
+  p028: 96 pieces, neutral loud minus quiet 25.6 dB, noise level -58.4 dB
+  p029: 94 pieces, neutral loud minus quiet 32.4 dB, noise level -48.1 dB
+  p030: 95 pieces, neutral loud minus quiet 23.4 dB, noise level -59.5 dB
+  p031: 91 pieces, neutral loud minus quiet 34.8 dB, noise level -46.8 dB
+  p032: 73 pieces, neutral loud minus quiet 24.3 dB, noise level -53.1 dB
+  p033: 75 pieces, neutral loud minus quiet 22.5 dB, noise level -60.5 dB
+  p036: 71 pieces, neutral loud minus quiet 22.8 dB, noise level -59.3 dB
+  p035: 82 pieces, neutral loud minus quiet 26.5 dB, noise level -56.3 dB
+  p034: 123 pieces, neutral loud minus quiet 19.4 dB, noise level -110.0 dB
+  p038: 85 pieces, neutral loud minus quiet 28.1 dB, noise level -50.7 dB
+  p037: 98 pieces, neutral loud minus quiet 27.9 dB, noise level -52.2 dB
+  p039: 94 pieces, neutral loud minus quiet 21.7 dB, noise level -67.0 dB
+  p040: 80 pieces, neutral loud minus quiet 23.8 dB, noise level -57.3 dB
+  p041: 82 pieces, neutral loud minus quiet 33.0 dB, noise level -42.2 dB
+  p043: 85 pieces, neutral loud minus quiet 31.3 dB, noise level -48.4 dB
+  p042: 90 pieces, neutral loud minus quiet 23.4 dB, noise level -55.9 dB
+  p045: 84 pieces, neutral loud minus quiet 30.0 dB, noise level -49.9 dB
+  p044: 88 pieces, neutral loud minus quiet 23.5 dB, noise level -62.6 dB
+  p046: 80 pieces, neutral loud minus quiet 29.4 dB, noise level -47.7 dB
+  p047: 80 pieces, neutral loud minus quiet 22.9 dB, noise level -59.3 dB
+  p049: 104 pieces, neutral loud minus quiet 21.5 dB, noise level -66.3 dB
+  p048: 89 pieces, neutral loud minus quiet 28.8 dB, noise level -52.3 dB
+  p050: 89 pieces, neutral loud minus quiet 26.9 dB, noise level -52.4 dB
+  p051: 96 pieces, neutral loud minus quiet 21.5 dB, noise level -67.4 dB
+  p052: 71 pieces, neutral loud minus quiet 24.6 dB, noise level -58.4 dB
+  p055: 74 pieces, neutral loud minus quiet 26.1 dB, noise level -55.6 dB
+  p054: 82 pieces, neutral loud minus quiet 34.1 dB, noise level -49.0 dB
+  p057: 70 pieces, neutral loud minus quiet 28.3 dB, noise level -48.6 dB
+  p053: 83 pieces, neutral loud minus quiet 20.6 dB, noise level -110.0 dB
+  p056: 101 pieces, neutral loud minus quiet 22.6 dB, noise level -66.9 dB
+  p060: 76 pieces, neutral loud minus quiet 28.2 dB, noise level -53.5 dB
+  p058: 102 pieces, neutral loud minus quiet 19.8 dB, noise level -110.0 dB
+  p061: 77 pieces, neutral loud minus quiet 25.5 dB, noise level -57.7 dB
+  p059: 94 pieces, neutral loud minus quiet 28.8 dB, noise level -48.8 dB
+  p062: 82 pieces, neutral loud minus quiet 28.7 dB, noise level -50.7 dB
+  p064: 74 pieces, neutral loud minus quiet 31.2 dB, noise level -48.5 dB
+  p063: 84 pieces, neutral loud minus quiet 30.0 dB, noise level -51.3 dB
+  p065: 80 pieces, neutral loud minus quiet 29.0 dB, noise level -51.5 dB
+  p066: 90 pieces, neutral loud minus quiet 19.6 dB, noise level -110.0 dB
+  p068: 75 pieces, neutral loud minus quiet 24.6 dB, noise level -53.8 dB
+  p067: 95 pieces, neutral loud minus quiet 16.7 dB, noise level -110.0 dB
+  p069: 96 pieces, neutral loud minus quiet 21.5 dB, noise level -70.3 dB
+  p073: 73 pieces, neutral loud minus quiet 29.5 dB, noise level -50.9 dB
+  p070: 93 pieces, neutral loud minus quiet 26.8 dB, noise level -51.7 dB
+  p071: 97 pieces, neutral loud minus quiet 22.7 dB, noise level -60.0 dB
+  p072: 96 pieces, neutral loud minus quiet 24.8 dB, noise level -54.9 dB
+  p074: 89 pieces, neutral loud minus quiet 25.3 dB, noise level -60.0 dB
+  p075: 64 pieces, neutral loud minus quiet 29.9 dB, noise level -52.4 dB
+  p076: 90 pieces, neutral loud minus quiet 23.4 dB, noise level -56.4 dB
+  p077: 85 pieces, neutral loud minus quiet 19.6 dB, noise level -110.0 dB
+  p078: 85 pieces, neutral loud minus quiet 18.8 dB, noise level -110.0 dB
+  p079: 79 pieces, neutral loud minus quiet 22.3 dB, noise level -64.8 dB
+  p080: 94 pieces, neutral loud minus quiet 26.1 dB, noise level -49.2 dB
+  p081: 92 pieces, neutral loud minus quiet 27.5 dB, noise level -54.0 dB
+  p082: 76 pieces, neutral loud minus quiet 21.2 dB, noise level -78.7 dB
+  p083: 93 pieces, neutral loud minus quiet 24.8 dB, noise level -57.0 dB
+  p084: 95 pieces, neutral loud minus quiet 21.6 dB, noise level -68.1 dB
+  p085: 98 pieces, neutral loud minus quiet 23.9 dB, noise level -58.2 dB
+  p086: 93 pieces, neutral loud minus quiet 26.3 dB, noise level -54.2 dB
+  p087: 97 pieces, neutral loud minus quiet 38.1 dB, noise level -41.4 dB
+  p088: 88 pieces, neutral loud minus quiet 23.8 dB, noise level -58.8 dB
+  p090: 90 pieces, neutral loud minus quiet 21.9 dB, noise level -63.8 dB
+  p089: 99 pieces, neutral loud minus quiet 28.6 dB, noise level -52.7 dB
+  p091: 94 pieces, neutral loud minus quiet 35.6 dB, noise level -42.2 dB
+  p092: 98 pieces, neutral loud minus quiet 27.8 dB, noise level -49.6 dB
+  p093: 75 pieces, neutral loud minus quiet 22.5 dB, noise level -64.7 dB
+  p094: 76 pieces, neutral loud minus quiet 25.9 dB, noise level -54.8 dB
+  p095: 80 pieces, neutral loud minus quiet 22.5 dB, noise level -57.5 dB
+  p096: 97 pieces, neutral loud minus quiet 23.5 dB, noise level -55.6 dB
+  p097: 89 pieces, neutral loud minus quiet 18.3 dB, noise level -110.0 dB
+  p098: 90 pieces, neutral loud minus quiet 25.6 dB, noise level -52.5 dB
+  p099: 87 pieces, neutral loud minus quiet 23.2 dB, noise level -52.6 dB
+  p101: 83 pieces, neutral loud minus quiet 22.5 dB, noise level -55.7 dB
+  p100: 95 pieces, neutral loud minus quiet 24.1 dB, noise level -58.9 dB
+  p102: 83 pieces, neutral loud minus quiet 30.4 dB, noise level -49.3 dB
+  p103: 105 pieces, neutral loud minus quiet 27.2 dB, noise level -54.2 dB
+  p104: 88 pieces, neutral loud minus quiet 32.5 dB, noise level -48.4 dB
+  p105: 85 pieces, neutral loud minus quiet 28.4 dB, noise level -52.3 dB
+  p106: 98 pieces, neutral loud minus quiet 19.7 dB, noise level -110.0 dB
+  p107: 80 pieces, neutral loud minus quiet 29.1 dB, noise level -50.2 dB
+
+sentences: 100 speakers, 3705 pieces
+                                   stress-like found  calm false alarm  happy false alarm  balanced acc.  AUC vs happy
+  baseline                                      99.5              97.8               99.9           50.3          39.3
+  baseline + common shift                       78.2              47.3               84.1           56.2          45.6
+  proposed                                      62.1              34.4               65.1           56.2          50.9
+  baseline +N                                   77.0              43.6               84.7           56.4          43.0
+  baseline + common shift +N                    70.8              32.8               79.6           57.3          44.1
+  proposed +N                                   68.7              27.5               70.2           59.9          51.3
+
+freeform: 100 speakers, 4785 pieces
+                                   stress-like found  calm false alarm  happy false alarm  balanced acc.  AUC vs happy
+  baseline                                      99.4              96.4               99.1           50.8          43.3
+  baseline + common shift                       75.9              46.3               83.6           55.5          50.6
+  proposed                                      59.3              32.3               59.4           56.7          52.5
+  baseline +N                                   73.8              39.6               77.9           57.5          48.9
+  baseline + common shift +N                    67.5              27.8               72.5           58.7          49.8
+  proposed +N                                   58.5              22.0               56.4           59.7          54.5
+
+tests in the fixed order, level 0.025
+  1. proposed +N - proposed                     +3.7 [+2.5, +5.0]   p = 1.6e-07   passed
+  2. proposed +N - baseline + common shift      +3.7 [+1.5, +5.8]   p = 0.0026   passed
+  3. proposed +N - baseline + common shift +N   +2.6 [+1.1, +4.2]   p = 0.0066   passed
+
+free speech, only described
+  1. proposed +N - proposed                     +3.0 [+1.8, +4.1]   p = 1.2e-05
+  2. proposed +N - baseline + common shift      +4.2 [+2.4, +6.0]   p = 4.2e-05
+  3. proposed +N - baseline + common shift +N   +1.0 [-0.6, +2.6]   p = 0.2

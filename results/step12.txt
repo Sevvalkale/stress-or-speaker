@@ -1,0 +1,82 @@
+  wav2vec 2.0: CREMA-D
+    500 clips
+    1000 clips
+    1500 clips
+    2000 clips
+    2500 clips
+    3000 clips
+    3500 clips
+    4000 clips
+    4500 clips
+    5000 clips
+    5500 clips
+    6000 clips
+    6500 clips
+    7000 clips
+  wav2vec 2.0: RAVDESS
+    500 clips
+    1000 clips
+
+===== wav2vec 2.0: 768 values per clip
+  wav2vec 2.0 speaker  seed 0: balanced accuracy 83.7%
+  wav2vec 2.0 speaker  seed 1: balanced accuracy 84.1%
+  wav2vec 2.0 speaker  seed 2: balanced accuracy 83.7%
+  wav2vec 2.0 record   seed 0: balanced accuracy 84.9%
+  wav2vec 2.0 record   seed 1: balanced accuracy 85.2%
+  wav2vec 2.0 record   seed 2: balanced accuracy 85.5%
+  wav2vec 2.0        speaker-independent 83.8%   record-wise 85.2%   gap +1.3 [+0.7, +2.0] points   p = 1.6e-03
+CREMA-D, new speakers
+                                   stress-like found  calm false alarm  happy false alarm  balanced acc.  AUC vs happy
+  baseline                                      79.7              13.8               63.1           70.6          69.8
+  + contrast                                    75.2              13.1               17.5           80.0          90.1   change +9.4 [+8.2, +10.6]
+  + calibration                                 81.5              10.5               66.5           71.5          69.9   change +0.9 [-0.0, +1.8]
+  proposed (both)                               76.7               9.4               15.2           82.2          90.1   change +11.6 [+10.3, +12.8]
+RAVDESS
+                                   stress-like found  calm false alarm  happy false alarm  balanced acc.  AUC vs happy
+  baseline                                     100.0              99.1               99.8           50.3          66.7
+  + contrast                                    97.4              70.4               71.9           63.1          83.9   change +12.9 [+9.6, +16.3]
+  + calibration                                 71.8              10.4               36.8           74.1          74.6   change +23.8 [+20.2, +27.6]
+  proposed (both)                               62.4              11.8               14.1           74.7          86.6   change +24.5 [+20.7, +28.3]
+mistake 1, arousal:    happy called stress-like, baseline, CREMA-D 63.1 [57.3, 68.7]%
+mistake 2, recording:  calm called stress-like, baseline, CREMA-D 13.8 [10.8, 17.0]%   RAVDESS 99.1 [98.1, 99.8]%
+  WavLM: CREMA-D
+    500 clips
+    1000 clips
+    1500 clips
+    2000 clips
+    2500 clips
+    3000 clips
+    3500 clips
+    4000 clips
+    4500 clips
+    5000 clips
+    5500 clips
+    6000 clips
+    6500 clips
+    7000 clips
+  WavLM: RAVDESS
+    500 clips
+    1000 clips
+
+===== WavLM: 768 values per clip
+  WavLM      speaker  seed 0: balanced accuracy 83.9%
+  WavLM      speaker  seed 1: balanced accuracy 84.6%
+  WavLM      speaker  seed 2: balanced accuracy 83.4%
+  WavLM      record   seed 0: balanced accuracy 85.5%
+  WavLM      record   seed 1: balanced accuracy 85.3%
+  WavLM      record   seed 2: balanced accuracy 85.5%
+  WavLM              speaker-independent 84.0%   record-wise 85.5%   gap +1.5 [+0.8, +2.2] points   p = 7.7e-05
+CREMA-D, new speakers
+                                   stress-like found  calm false alarm  happy false alarm  balanced acc.  AUC vs happy
+  baseline                                      80.0              13.4               59.9           71.7          72.6
+  + contrast                                    76.5              12.5               15.7           81.2          91.1   change +9.5 [+8.2, +10.8]
+  + calibration                                 83.1              10.2               63.8           73.0          72.2   change +1.3 [+0.3, +2.4]
+  proposed (both)                               78.4               9.4               14.2           83.3          91.8   change +11.6 [+10.2, +13.0]
+RAVDESS
+                                   stress-like found  calm false alarm  happy false alarm  balanced acc.  AUC vs happy
+  baseline                                     100.0              97.0              100.0           50.7          73.4
+  + contrast                                   100.0              97.4               95.0           51.9          83.1   change +1.2 [+0.2, +2.5]
+  + calibration                                 87.7              16.7               48.3           77.6          80.8   change +26.9 [+23.2, +30.5]
+  proposed (both)                               70.4               9.5                9.5           80.4          92.5   change +29.7 [+25.2, +34.3]
+mistake 1, arousal:    happy called stress-like, baseline, CREMA-D 59.9 [54.0, 65.5]%
+mistake 2, recording:  calm called stress-like, baseline, CREMA-D 13.4 [10.3, 16.8]%   RAVDESS 97.0 [95.0, 98.7]%

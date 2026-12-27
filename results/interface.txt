@@ -1,0 +1,3 @@
+excited: 5624 training clips, 3043 support vectors, C = 1
+stress_like: 6895 training clips, 4519 support vectors, C = 1
+web/model.npz: 5.7 MB

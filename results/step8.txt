@@ -1,0 +1,41 @@
+(0) step 7, SVM, balanced accuracy, and change against the baseline
+  SVM baseline             stress-like vs calm   79.5   stress-like vs happy  52.3
+  SVM + contrast           stress-like vs calm   78.2  -1.2 [-2.1, -0.5] p = 0.006   stress-like vs happy  68.7 +16.4 [+14.7, +18.1] p = 1e-16
+  SVM + calibration        stress-like vs calm   82.4  +3.0 [+1.8, +4.2] p = 3e-06   stress-like vs happy  52.8  +0.5 [-0.7, +1.6] p = 0.5
+  SVM proposed (both)      stress-like vs calm   80.1  +0.6 [-0.8, +2.0] p = 0.7   stress-like vs happy  69.5 +17.2 [+15.4, +19.1] p = 2e-16
+
+check: features of a clip and of the same clip at half amplitude differ by at most 0.000
+(a) loudness alone: AUC 0.789 for stress-like against calm, 0.566 against happy
+
+(b) speaker overlap again, all clips at the same level
+  SVM        speaker  seed 0: balanced accuracy 79.8%
+  SVM        speaker  seed 1: balanced accuracy 79.6%
+  SVM        speaker  seed 2: balanced accuracy 79.5%
+  SVM        record   seed 0: balanced accuracy 80.6%
+  SVM        record   seed 1: balanced accuracy 80.4%
+  SVM        record   seed 2: balanced accuracy 80.3%
+  SVM, equal level   speaker-independent 79.6%   record-wise 80.5%   gap +0.8 [+0.3, +1.3] points   p = 3.8e-03
+
+(c) baseline against proposed (contrast + calibration), SVM
+                                   stress-like found  calm false alarm  happy false alarm  balanced acc.  AUC vs happy
+as recorded
+  baseline                                      73.4              14.4               68.8           65.9          60.1
+  proposed                                      70.6              10.4               31.5           74.8          78.9   change +8.9 [+7.7, +10.2]
+equal level
+  baseline                                      73.3              15.7               69.8           65.3          59.1
+  proposed                                      70.4              11.3               32.5           74.2          78.1   change +9.0 [+7.7, +10.3]
+equal level, new sentences
+  baseline                                      73.6              20.4               70.2           64.1          58.5
+  proposed                                      67.2              14.3               38.1           70.5          71.7   change +6.4 [+5.1, +7.6]
+equal level, seen sentences
+  baseline                                      73.0              16.0               69.8           65.0          58.8
+  proposed                                      69.9              11.0               34.7           73.5          76.0   change +8.5 [+7.3, +9.7]
+equal level, no extra training clips
+  proposed                                      70.1              10.9               34.1           73.8          77.1   change +8.5 [+7.3, +9.7]
+
+(d) women and men, equal level
+                                   stress-like found  calm false alarm  happy false alarm  balanced acc.  AUC vs happy
+  baseline, female (43)                         78.4              18.1               75.9           65.7          59.6
+  baseline, male (48)                           68.8              13.5               64.4           64.9          58.6
+  proposed, female (43)                         73.0              10.1               32.6           75.8          79.5
+  proposed, male (48)                           68.0              12.3               32.4           72.8          76.9

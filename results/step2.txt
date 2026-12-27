@@ -1,0 +1,20 @@
+(a) synthetic vowel   true: F0 150, F1 730, F2 1090, F3 2440 Hz, jitter 0, shimmer 0
+                 estimated: F0 150, F1 738, F2 1078, F3 2421 Hz, jitter 0.00%, shimmer 0.72%
+    vowel with irregular cycles   true jitter 2.07%, estimated 1.71%
+
+(b) extracting 7441 clips (a few minutes)
+  1000/7441
+  2000/7441
+  3000/7441
+  4000/7441
+  5000/7441
+  6000/7441
+  7000/7441
+features.npz: utterance vectors (7441, 201), 1100189 frames x 33, missing values 0.00%
+
+(c) median F0 compared with the same speaker's neutral voice (semitones):
+  ANG: mean  +6.0   higher in 91 of 91 speakers
+  FEA: mean  +4.4   higher in 90 of 91 speakers
+  SAD: mean  +0.0   higher in 37 of 91 speakers
+  DIS: mean  +0.8   higher in 52 of 91 speakers
+  HAP: mean  +4.8   higher in 91 of 91 speakers

@@ -1,0 +1,25 @@
+loud minus quiet in neutral CREMA-D clips: 21.2 dB (median); noise is added to reach the same in RAVDESS
+
+baseline
+                                   stress-like found  calm false alarm  happy false alarm  balanced acc.  AUC vs happy
+  original                                     100.0              94.6              100.0           51.3          48.0
+      AUC stress-like vs calm 0.50   surprise called stress-like 100.0%
+  noise 20 dB weaker                            99.9              89.8              100.0           52.5          58.3   change +1.2 [+0.4, +2.1]
+      AUC stress-like vs calm 0.63   surprise called stress-like 99.0%
+  noise 10 dB weaker                            99.0              76.7               99.5           55.4          62.3   change +4.1 [+2.5, +5.7]
+      AUC stress-like vs calm 0.74   surprise called stress-like 98.8%
+  noise as in CREMA-D                           94.5              42.8               85.9           65.1          69.7   change +13.7 [+10.4, +17.1]
+      AUC stress-like vs calm 0.85   surprise called stress-like 93.4%
+
+proposed
+                                   stress-like found  calm false alarm  happy false alarm  balanced acc.  AUC vs happy
+  original                                      66.5              14.8               39.2           69.7          70.5
+      AUC stress-like vs calm 0.84   surprise called stress-like 43.1%
+  noise 20 dB weaker                            75.3              17.3               37.7           73.9          77.0   change +4.2 [+1.5, +7.1]
+      AUC stress-like vs calm 0.86   surprise called stress-like 47.6%
+  noise 10 dB weaker                            78.7              16.4               37.5           75.9          79.9   change +6.2 [+3.4, +9.2]
+      AUC stress-like vs calm 0.88   surprise called stress-like 47.2%
+  noise as in CREMA-D                           83.5              17.6               47.7           75.4          81.7   change +5.7 [+2.5, +9.0]
+      AUC stress-like vs calm 0.90   surprise called stress-like 53.5%
+
+with noise as in CREMA-D, proposed - baseline: +10.3 [+6.7, +14.1] points   Wilcoxon p = 0.0001

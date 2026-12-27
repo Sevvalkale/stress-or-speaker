@@ -1,0 +1,15 @@
+  CNN-BiGRU  speaker  seed 0: balanced accuracy 79.6%
+  CNN-BiGRU  speaker  seed 1: balanced accuracy 79.5%
+  CNN-BiGRU  speaker  seed 2: balanced accuracy 79.5%
+  CNN-BiGRU  record   seed 0: balanced accuracy 80.9%
+  CNN-BiGRU  record   seed 1: balanced accuracy 80.9%
+  CNN-BiGRU  record   seed 2: balanced accuracy 80.7%
+
+MAIN TABLE (balanced accuracy, mean over 91 speakers, 95% interval of the gap)
+  GMM                speaker-independent 77.3%   record-wise 77.3%   gap +0.0 [-0.2, +0.3] points   p = 7.9e-01
+  SVM                speaker-independent 80.1%   record-wise 81.1%   gap +1.0 [+0.4, +1.6] points   p = 2.9e-04
+  CNN-BiGRU          speaker-independent 79.5%   record-wise 80.9%   gap +1.3 [+0.7, +1.9] points   p = 1.5e-04
+
+CNN-BiGRU against the baselines on new speakers:
+  minus GMM: +2.3 [+1.1, +3.4] points   p = 1.3e-04
+  minus SVM: -0.5 [-1.5, +0.4] points   p = 5.0e-01

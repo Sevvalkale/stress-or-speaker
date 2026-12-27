@@ -1,0 +1,16 @@
+  GMM        speaker  seed 0: balanced accuracy 77.2%
+  GMM        speaker  seed 1: balanced accuracy 77.2%
+  GMM        speaker  seed 2: balanced accuracy 77.4%
+  GMM        record   seed 0: balanced accuracy 77.2%
+  GMM        record   seed 1: balanced accuracy 77.4%
+  GMM        record   seed 2: balanced accuracy 77.4%
+  SVM        speaker  seed 0: balanced accuracy 79.8%
+  SVM        speaker  seed 1: balanced accuracy 80.3%
+  SVM        speaker  seed 2: balanced accuracy 80.2%
+  SVM        record   seed 0: balanced accuracy 81.2%
+  SVM        record   seed 1: balanced accuracy 81.0%
+  SVM        record   seed 2: balanced accuracy 81.1%
+
+MAIN TABLE (balanced accuracy, mean over 91 speakers, 95% interval of the gap)
+  GMM                speaker-independent 77.3%   record-wise 77.3%   gap +0.0 [-0.2, +0.3] points   p = 7.9e-01
+  SVM                speaker-independent 80.1%   record-wise 81.1%   gap +1.0 [+0.4, +1.6] points   p = 2.9e-04

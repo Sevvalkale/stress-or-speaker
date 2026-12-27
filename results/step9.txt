@@ -1,0 +1,41 @@
+RAVDESS: 1440 clips, 24 actors  NEU 96  CAL 192  HAP 192  SAD 192  ANG 192  FEA 192  DIS 192  SUR 192
+  level range inside a neutral clip, CREMA-D: 22.4 dB (median)
+  level range inside a neutral clip, RAVDESS: 48.7 dB (median)
+
+SVM trained on CREMA-D, tested on RAVDESS (interval over 24 actors)
+                                   stress-like found  calm false alarm  happy false alarm  balanced acc.  AUC vs happy
+  baseline                                     100.0              94.6              100.0           51.3          48.0
+  + contrast                                    98.7              96.4               99.5           50.4          51.1   change -1.0 [-1.6, -0.3]
+  + calibration                                 77.2              21.8               60.6           68.0          60.6   change +16.6 [+13.4, +20.1]
+  proposed (both)                               66.5              14.8               39.2           69.7          70.5   change +18.4 [+15.3, +21.7]
+  baseline, one shift                           64.1              25.6               49.5           63.3          60.5   change +11.9 [+8.5, +15.4]
+  + contrast, one shift                         53.8              22.5               33.7           62.9          70.5   change +11.5 [+8.0, +14.9]
+  baseline, CMN                                100.0              97.0              100.0           50.8          43.1   change -0.6 [-1.2, +0.0]
+  + contrast, CMN                               90.7              97.6               96.5           46.8          46.2   change -4.5 [-6.4, -2.7]
+
+what each part adds, balanced accuracy (points):
+  proposed (both) - baseline, one shift    +6.5 [+3.0, +10.2]   Wilcoxon p = 0.003
+  proposed (both) - + contrast, one shift  +6.9 [+4.1, +9.7]   Wilcoxon p = 0.0004
+  proposed (both) - + calibration          +1.8 [-0.6, +4.1]   Wilcoxon p = 0.091
+
+surprise (in no training set) called stress-like (%):
+  baseline               100.0 [100.0, 100.0]
+  + contrast              99.5 [98.4, 100.0]
+  + calibration           81.8 [73.1, 89.6]
+  proposed (both)         43.1 [31.1, 55.7]
+  baseline, one shift     66.0 [51.7, 79.5]
+  + contrast, one shift   39.8 [26.2, 54.3]
+  baseline, CMN          100.0 [100.0, 100.0]
+  + contrast, CMN         95.5 [90.6, 99.0]
+  proposed - calibration alone: -38.7 [-47.7, -29.5]
+
+called stress-like by emotion (%):
+                            CAL    SAD    DIS    HAP    SUR    FEA    ANG
+  baseline                 85.1   99.5   99.3  100.0  100.0  100.0  100.0
+  + contrast               91.1   98.8   99.1   99.5   99.5   97.7   99.7
+  + calibration             5.9   30.9   28.6   60.6   81.8   74.5   79.9
+  proposed (both)           4.7   19.8   20.0   39.2   43.1   63.0   70.0
+  baseline, one shift      21.2   34.5   21.0   49.5   66.0   59.7   68.4
+  + contrast, one shift    22.0   25.5   20.0   33.7   39.8   46.9   60.8
+  baseline, CMN            91.7   99.7   99.7  100.0  100.0  100.0  100.0
+  + contrast, CMN          94.8   98.4   99.5   96.5   95.5   91.1   90.3
