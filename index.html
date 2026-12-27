@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How excited does your voice sound?</title>
+<style>
+:root{--ink:#1d2733;--soft:#5a6675;--line:#d5dbe2;--card:#fff;--bg:#f3f5f7;--blue:#1f5f99;--orange:#b4560b;--bad:#a32020}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 .4rem}
+h2{font-size:1.15rem;margin:0 0 .5rem}
+p{margin:.4rem 0}.soft{color:var(--soft);font-size:.94rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:16px}
+section[aria-disabled=true]{opacity:.5}
+button{font:inherit;font-weight:600;border-radius:8px;padding:.6rem 1.1rem;min-height:44px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+button.plain{background:#fff;color:var(--blue)}
+button.on{background:var(--bad);border-color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #7db4e6;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.say{font-size:1.25rem;font-weight:600;margin:.6rem 0}
+.note{min-height:1.5em;color:var(--bad);font-size:.94rem}
+.file{color:var(--blue);text-decoration:underline;cursor:pointer;font-size:.94rem;padding:.6rem 0}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+#verdict{font-size:1.35rem;font-weight:700;margin:.2rem 0 .6rem}
+.bar{margin:14px 0}.bar b{display:block}
+.track{position:relative;height:16px;background:#e6eaef;border-radius:8px;margin:6px 0}
+.track i{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.dot{position:absolute;top:-3px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--ink)}
+.ends{display:flex;justify-content:space-between;font-size:.86rem;color:var(--soft)}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;color:var(--blue);padding:.6rem 0}
+input[type=range]{width:min(320px,100%);height:32px}
+</style>
+</head>
+<body>
+<main>
+<h1>How excited does your voice sound?</h1>
+<p>This page first learns your normal voice and then compares new recordings with it.
+It runs the feature code and the model of a CS568 term project in your browser. Your recordings stay on this device.</p>
+<p class="soft"><strong>This is a research demo, not a stress test and not a medical or psychological test.</strong> The model learned
+from actors who spoke English. It has not been tested on real stress or on other languages, and it makes mistakes.</p>
+
+<section id="s1" aria-disabled="true">
+<h2>1. Your normal voice</h2>
+<p>Say each sentence once, calmly, as in an ordinary conversation. Keep the same distance to the microphone.</p>
+<p class="say" id="say1">Loading the model…</p>
+<div class="row"><button id="rec1" disabled>Record</button><label class="file">or choose audio files<input type="file" id="file1" accept="audio/*" multiple disabled></label></div>
+<p class="note" id="note1" role="status"></p>
+</section>
+
+<section id="s2" aria-disabled="true">
+<h2>2. How do you feel now?</h2>
+<p><label for="self">Your own rating of your stress, from 0 (none) to 10 (very high): <strong id="selfv">0</strong></label></p>
+<input type="range" id="self" min="0" max="10" value="0" disabled>
+</section>
+
+<section id="s3" aria-disabled="true">
+<h2>3. The voice to check</h2>
+<p>Say a sentence the way you feel, or act a feeling: angry, afraid, happy or calm. Three or more recordings are better than one.</p>
+<p class="say" id="say2"></p>
+<div class="row"><button id="rec2" disabled>Record</button><label class="file">or choose audio files<input type="file" id="file2" accept="audio/*" multiple disabled></label></div>
+<p class="note" id="note2" role="status"></p>
+</section>
+
+<section id="s4" hidden>
+<h2>Result</h2>
+<p id="verdict" role="status"></p>
+<div class="bar"><b>Excitement (arousal)</b><div class="track"><i></i><span class="dot" id="d1" style="background:var(--orange)"></span></div><div class="ends"><span>calm</span><span>excited</span></div></div>
+<p id="detail"></p>
+<p class="soft">The black line is the decision limit. A dot near it means the model is unsure. In a test with 100 new speakers and three
+recordings each time, the model heard excitement in 87% of the angry, fearful, happy and surprised recordings, but also in 36% of the calm and sad ones.</p>
+<details><summary>Is it stress?</summary>
+<p>This page cannot tell. A voice also sounds excited when a person is happy or surprised. The project trained a second score for a
+<em>stress-like</em> voice (like anger or fear), and this is what it says about your recordings:</p>
+<div class="bar"><b>Stress-like voice (experimental, not reliable)</b><div class="track"><i></i><span class="dot" id="d2" style="background:var(--blue)"></span></div><div class="ends"><span>not stress-like</span><span>stress-like</span></div></div>
+<p>In the same test, this score called 67% of the angry and fearful recordings stress-like, and 68% of the happy ones.
+It could not tell them apart, and that is one of the main results of the project.</p></details>
+<div class="row"><button class="plain" id="again">Check another feeling</button></div>
+</section>
+<p class="row"><button class="plain" id="restart" hidden>Start again with a new person</button></p>
+</main>
+<script type="module">
+import {loadPyodide} from "./web/pyodide/pyodide.mjs";
+const $=id=>document.getElementById(id), RATE=16000, LONGEST=8, ENOUGH=3;
+const SAY=["It's eleven o'clock.","That is exactly what happened.","I'm on my way to the meeting.","The airplane is almost full."];
+let py, add, reset, result, counts={neutral:0,spoken:0};
+
+function show(){
+  const n=counts.neutral, ready=n>=SAY.length;
+  $("say1").textContent=ready?"Done. The page now knows your normal voice.":`${n+1} of ${SAY.length}: “${SAY[n]}”`;
+  $("restart").hidden=!n;
+  $("say2").textContent=ready?`“${SAY[counts.spoken%SAY.length]}”`:"";
+  for(const [s,on,ids] of [["s1",!ready,["rec1","file1"]],["s2",ready,["self"]],["s3",ready,["rec2","file2"]]]){
+    $(s).setAttribute("aria-disabled",!on); ids.forEach(i=>$(i).disabled=!on);
+  }
+}
+async function to16k(buffer){                       // the browser's own filtered resampler
+  if(!buffer.length) return new Float32Array(0);
+  const c=new OfflineAudioContext(1,Math.ceil(buffer.duration*RATE),RATE), s=c.createBufferSource();
+  s.buffer=buffer; s.connect(c.destination); s.start();
+  return (await c.startRendering()).getChannelData(0);
+}
+async function use(kind,buffer){
+  const note=$(kind=="neutral"?"note1":"note2"); note.textContent="Analyzing…";
+  await new Promise(r=>setTimeout(r,30));
+  const data=py.toPy(await to16k(buffer)), a=JSON.parse(add(kind,data)); data.destroy();
+  note.textContent=a.note; counts={neutral:a.neutral,spoken:a.spoken}; show();
+  if(counts.spoken) verdict();
+}
+function verdict(){
+  const r=JSON.parse(result()), at=v=>50+50*Math.tanh(v)+"%";
+  $("s4").hidden=false; $("d1").style.left=at(r.excited); $("d2").style.left=at(r.stress_like);
+  const k=r.each.length, up=r.semitones, more=ENOUGH-k;
+  $("verdict").textContent=(more>0?"First impression: ":"")+(r.excited>0?"your voice sounds more excited than your normal voice.":"your voice sounds close to your normal voice.")
+    +(more>0?` Record ${more} more for a steadier result.`:"");
+  if(more<=0) $("verdict").textContent=$("verdict").textContent.replace("your","Your");
+  $("detail").textContent=`Pitch: ${r.hertz.toFixed(0)} Hz, ${Math.abs(up).toFixed(1)} semitones ${up<0?"below":"above"} your normal voice (${r.hertz_neutral.toFixed(0)} Hz). `
+    +`Recordings: ${k}. Your own stress rating: ${$("self").value} of 10.`;
+}
+let stop=null;
+async function record(kind,button){
+  if(stop) return stop();
+  const note=$(kind=="neutral"?"note1":"note2"); note.textContent="";
+  let stream;
+  try{ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}); }
+  catch(e){ note.textContent="The page cannot use the microphone. Allow it in the browser, or choose audio files."; return; }
+  const ctx=new AudioContext(), parts=[];
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob(["registerProcessor('tap',class extends AudioWorkletProcessor{process(i){if(i[0][0])this.port.postMessage(i[0][0].slice());return true}})"],{type:"text/javascript"})));
+  const tap=new AudioWorkletNode(ctx,"tap"); tap.port.onmessage=e=>parts.push(e.data);
+  ctx.createMediaStreamSource(stream).connect(tap);
+  button.textContent="Stop"; button.classList.add("on");
+  const timer=setTimeout(()=>stop&&stop(),LONGEST*1000);
+  stop=async()=>{
+    clearTimeout(timer); stop=null; stream.getTracks().forEach(t=>t.stop()); button.textContent="Record"; button.classList.remove("on"); button.disabled=true;
+    const n=parts.reduce((s,p)=>s+p.length,0), b=ctx.createBuffer(1,Math.max(n,1),ctx.sampleRate); let i=0;
+    for(const p of parts){ b.getChannelData(0).set(p,i); i+=p.length; }
+    await ctx.close(); button.disabled=false; await use(kind,b);
+  };
+}
+async function files(kind,input){
+  const note=$(kind=="neutral"?"note1":"note2"), page=document.querySelector("main"); page.inert=true;   // no clicks while files are read
+  for(const f of input.files){
+    try{ const c=new OfflineAudioContext(1,1,48000); await use(kind,await c.decodeAudioData(await f.arrayBuffer())); }
+    catch(e){ console.error(e); note.textContent=`${f.name} could not be read as audio.`; }
+  }
+  input.value=""; page.inert=false;
+}
+$("rec1").onclick=e=>record("neutral",e.target); $("rec2").onclick=e=>record("spoken",e.target);
+$("file1").onchange=e=>files("neutral",e.target); $("file2").onchange=e=>files("spoken",e.target);
+$("self").oninput=e=>{$("selfv").textContent=e.target.value; if(counts.spoken) verdict();};
+$("again").onclick=()=>{reset("spoken");counts.spoken=0;$("s4").hidden=true;$("detail").textContent="";show();$("rec2").focus();};
+$("restart").onclick=()=>{reset("spoken");reset("neutral");counts={neutral:0,spoken:0};$("s4").hidden=true;$("self").value=0;$("selfv").textContent="0";show();$("rec1").focus();};
+
+try{
+  py=await loadPyodide({indexURL:new URL("web/pyodide/",location.href).href});
+  await py.loadPackage(new URL("web/pyodide/numpy-2.6.0rc1-cp314-cp314-pyemscripten_2026_0_wasm32.whl",location.href).href);
+  for(const [from,to] of [["stress_detection.py","stress_detection.py"],["web/app.py","app.py"],["web/model.npz","model.npz"]]){
+    const a=await fetch(from); if(!a.ok) throw new Error(from+": "+a.status);
+    py.FS.writeFile(to,new Uint8Array(await a.arrayBuffer()));
+  }
+  const app=py.pyimport("app"); add=app.add; reset=app.reset; result=app.result; show();
+}catch(e){ console.error(e); $("say1").textContent="The page could not be loaded."; $("note1").textContent=location.protocol=="file:"?"Open it through a web address: run “python -m http.server” in this folder and go to http://localhost:8000":String(e); }
+</script>
+</body>
+</html>

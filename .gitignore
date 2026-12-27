@@ -1,0 +1,12 @@
+# data and large intermediate files (they are downloaded or computed by the script)
+AudioWAV/
+/*.zip
+/*.npz
+!/ears.npz
+summaryTable.csv
+results_step6.csv
+# local
+.venv/
+__pycache__/
+*.part
+ears_parts/
